@@ -26,6 +26,9 @@ module Source::Tests::URL
 
     should parse_url("https://dthezntil550i.cloudfront.net/4b/latest/4b2112261505098280008769655/1280_960/d5b22a94-4864-45d5-96e7-cbca9e0043f4.png").into(site_name: "ArtStreet")
 
+    should parse_url("https://medibang.com/picture/0h1701050329209270000749476/").into(page_url: "https://medibang.com/picture/0h1701050329209270000749476/", profile_url: "https://medibang.com/author/749476/")
+    should parse_url("https://dthezntil550i.cloudfront.net/0h/latest/0h1701050329209270000749476/x.png").into(page_url: "https://medibang.com/picture/0h1701050329209270000749476/")
+
     should parse_url("https://medibang.com/picture/abc/").into(page_url: nil, profile_url: nil)
     should parse_url("https://dthezntil550i.cloudfront.net/86/abc/x.jpg").into(profile_url: nil)
   end
