@@ -156,21 +156,27 @@ class DText
       if artist.blank?
         node["class"] += " dtext-artist-does-not-exist"
         node["title"] = "This artist page does not exist"
+      elsif artist.is_deleted?
+        node["class"] += " dtext-artist-does-not-exist"
+        node["title"] = "This artist page has been deleted"
       end
     else
       if wiki.blank?
         node["class"] += " dtext-wiki-does-not-exist"
         node["title"] = "This wiki page does not exist"
+      elsif wiki.is_deleted?
+        node["class"] += " dtext-wiki-does-not-exist"
+        node["title"] = "This wiki page has been deleted"
       end
 
       if WikiPage.is_meta_wiki?(name)
         # skip (meta wikis aren't expected to have a tag)
       elsif tag.blank?
         node["class"] += " dtext-tag-does-not-exist"
-        node["title"] = "This wiki page does not have a tag"
+        node["title"] ||= "This wiki page does not have a tag"
       elsif tag.empty?
         node["class"] += " dtext-tag-empty"
-        node["title"] = "This wiki page does not have a tag"
+        node["title"] ||= "This wiki page does not have a tag"
       end
     end
   end
