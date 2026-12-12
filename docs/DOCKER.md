@@ -169,6 +169,8 @@ After you change your config, restart your instance with `docker compose restart
 
 `config/postgresql.conf` is the Postgres config for `docker-compose.yaml`. It's tuned for a small instance, with up to about 100k posts, on a server with 1-2GB of RAM and an SSD. If you have more posts or your server has more memory, raise `shared_buffers` and `effective_cache_size` as the comments there explain. After you change it, restart Postgres with `sudo docker compose restart postgres`.
 
+If you tuned Postgres before this file was added, by editing the `postgresql.conf` inside the database volume, then those changes no longer apply. Copy them into `config/postgresql.conf`. Settings changed with `ALTER SYSTEM` still apply.
+
 ## Using a custom domain name
 
 If you want to run a public site with a custom domain name, then set `DANBOORU_CANONICAL_URL` to the URL of your site in `.env.local`.

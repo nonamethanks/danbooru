@@ -308,6 +308,7 @@ configs:
   nginx:
     file: config/nginx.conf
 
+  # Tunes Postgres for a small instance. Edit it to match your server.
   postgres_config:
     file: config/postgresql.conf
 
