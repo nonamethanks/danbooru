@@ -32,7 +32,7 @@ class TOTPController < ApplicationController
         @user.update_totp_secret!(@totp.secret, request: request, last_used_at: timestamp)
         @totp = @user.totp
       else
-        @totp.errors.add(:verification_code, "is incorrect")
+        @totp.errors.add(:verification_code, @user.totp_code_error(params.dig(:totp, :verification_code)))
       end
     end
 

@@ -135,6 +135,7 @@ class TOTPControllerTest < ActionDispatch::IntegrationTest
 
           put user_totp_path(user_id: @user), params: params
           assert_response :success
+          assert_match(/has already been used/, response.body)
           assert_equal(false, @user.user_events.totp_update.exists?)
         end
 

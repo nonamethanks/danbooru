@@ -793,6 +793,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
         post verify_totp_session_path, params: { totp: { user_id: verify_totp_token(@user), code: code, url: users_path }}
 
         assert_response :success
+        assert_match(/has already been used/, response.body)
         assert_nil(session[:user_id])
         assert_equal(1, @user.login_sessions.count)
         assert_equal(true, @user.user_events.totp_failed_login.exists?)
@@ -1058,6 +1059,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
           post reauthenticate_session_path, params: { session: { password: "password", verification_code: code, url: users_path }}
 
           assert_response :success
+          assert_match(/has already been used/, response.body)
           assert_equal(true, @user.user_events.totp_failed_reauthenticate.exists?)
         end
 

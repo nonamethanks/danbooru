@@ -346,7 +346,7 @@ class User < ApplicationRecord
           false
         elsif !totp_verified && !has_backup_code?(verification_code)
           UserEvent.create_from_request!(self, :totp_failed_reauthenticate, request)
-          errors.add(:verification_code, "is incorrect")
+          errors.add(:verification_code, totp_code_error(verification_code))
           false
         elsif update(password: new_password, password_confirmation: password_confirmation.to_s, totp_last_used_at: totp_timestamp || totp_last_used_at)
           UserEvent.create_from_request!(self, :password_reset, request)
@@ -375,7 +375,7 @@ class User < ApplicationRecord
 
         if totp.present? && totp_timestamp.nil?
           UserEvent.create_from_request!(self, :totp_failed_reauthenticate, request)
-          errors.add(:verification_code, "is incorrect")
+          errors.add(:verification_code, totp_code_error(verification_code))
           false
         elsif update(password: new_password, password_confirmation: password_confirmation.to_s, totp_last_used_at: totp_timestamp || totp_last_used_at)
           UserEvent.create_from_request!(self, :password_change, request)
@@ -511,6 +511,21 @@ class User < ApplicationRecord
 
         update!(totp_last_used_at: timestamp)
         true
+      end
+    end
+
+    # The error message for a rejected 2FA code. Tells the user when a correct code was rejected because it was already
+    # used, for example when they log in and then have to re-enter their password within the same 30 seconds.
+    #
+    # @param code [String] The 6-digit 2FA code.
+    # @return [String] The error message.
+    def totp_code_error(code)
+      timestamp = totp&.verify(code)
+
+      if timestamp.present? && totp_last_used_at.present? && timestamp <= totp_last_used_at
+        "has already been used. Wait for the next code and try again"
+      else
+        "is incorrect"
       end
     end
 

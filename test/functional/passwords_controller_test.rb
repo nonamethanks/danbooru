@@ -152,6 +152,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
           put_auth user_password_path(@user), @user, params: { user: { current_password: "abcdefgh", password: "hgfedcba", password_confirmation: "hgfedcba", verification_code: code }}
 
           assert_response :success
+          assert_match(/has already been used/, response.body)
           assert_equal(true, @user.reload.authenticate_password("abcdefgh").present?)
           assert_equal(true, @user.user_events.totp_failed_reauthenticate.exists?)
         end

@@ -165,7 +165,7 @@ class SessionLoader
       true
     else # right password and wrong 2FA code or wrong backup code
       UserEvent.create_from_request!(user, :totp_failed_reauthenticate, request)
-      errors.add(:verification_code, "is incorrect")
+      errors.add(:verification_code, user.totp_code_error(verification_code))
       false
     end
   end

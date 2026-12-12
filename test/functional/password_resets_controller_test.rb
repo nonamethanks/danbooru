@@ -406,6 +406,7 @@ class PasswordResetsControllerTest < ActionDispatch::IntegrationTest
           put password_reset_path(user: { signed_id: @user.reload.generate_token_for(:password_reset), password: "password2", password_confirmation: "password2", verification_code: code })
 
           assert_response :success
+          assert_match(/has already been used/, response.body)
           assert_nil(session[:user_id])
           assert_equal(true, @user.reload.authenticate_password("password").present?)
           assert_equal(true, @user.user_events.totp_failed_reauthenticate.exists?)
