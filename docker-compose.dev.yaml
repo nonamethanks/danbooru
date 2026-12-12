@@ -203,10 +203,12 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_HOST_AUTH_METHOD: trust
+    # Configs from files are bind mounted with the host file's permissions, which Postgres may not be able to read, so copy it.
+    entrypoint: ["sh", "-c", "install -m 644 /etc/postgresql/host/postgresql.conf /etc/postgresql/postgresql.conf && exec docker-entrypoint.sh \"$$@\"", "--"]
     command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf", "-c", "hba_file=/etc/postgresql/pg_hba.conf"]
     configs:
       - source: postgres_config
-        target: /etc/postgresql/postgresql.conf
+        target: /etc/postgresql/host/postgresql.conf
       - source: postgres_hba
         target: /etc/postgresql/pg_hba.conf
       - source: postgres_init
