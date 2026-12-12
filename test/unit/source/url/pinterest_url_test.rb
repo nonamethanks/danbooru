@@ -48,6 +48,7 @@ module Source::Tests::URL
     should parse_url("https://www.pinterest.com/search/pins/?q=x").into(username: nil, profile_url: nil)
     should parse_url("https://www.pinterest.com/settings/").into(username: nil, profile_url: nil)
     should parse_url("https://www.pinterest.com/login/").into(username: nil, profile_url: nil)
+    should parse_url("https://www.pinterest.com/Login/").into(username: nil, profile_url: nil)
     should parse_url("https://www.pinterest.com/business/create/").into(username: nil, profile_url: nil)
   end
 end

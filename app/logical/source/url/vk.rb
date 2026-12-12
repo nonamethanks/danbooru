@@ -116,7 +116,7 @@ class Source::URL::Vk < Source::URL
     # https://vk.com/enigmasblog
     # https://vk.com/enigmasblog/Fullart (tag search)
     # https://vk.com/enigmasblog?w=wall-185765571_2636
-    in _, "vk.com" | "vk.ru" | "vkontakte.ru", username, *rest unless username.in?(RESERVED_USERNAMES) || username.start_with?("@")
+    in _, "vk.com" | "vk.ru" | "vkontakte.ru", username, *rest unless username.downcase.in?(RESERVED_USERNAMES) || username.start_with?("@")
       @username = username
       @id, @page_type, @owner_id, @item_id = parse_id(params[:w]) if params[:w].present?
 

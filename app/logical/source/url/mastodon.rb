@@ -66,7 +66,7 @@ class Source::URL::Mastodon < Source::URL
     # https://img.pawoo.net/media_attachments/files/001/297/997/original/c4272a09570757c2.png
     in "img", "pawoo.net", "media_attachments", "files", *subdirs, file_size, file
       @file_size = file_size
-      @full_image_url = "#{site}/media_attachments/files/#{[*subdirs, "original", file].join("/")}"
+      @full_image_url = "https://img.pawoo.net/media_attachments/files/#{[*subdirs, "original", file].join("/")}"
 
     # Page: https://baraag.net/@danbooru/107866090743238456
     # https://baraag.net/system/media_attachments/files/107/866/084/749/942/932/original/a9e0f553e332f303.mp4

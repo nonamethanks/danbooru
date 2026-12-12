@@ -113,7 +113,7 @@ module Source
       # https://www.deviantart.com/noizave
       # https://deviantart.com/noizave
       # https://www.deviantart.com/nlpsllp/gallery
-      in ("www" | nil), "deviantart.com", username, *rest unless username.in?(RESERVED_USERNAMES)
+      in ("www" | nil), "deviantart.com", username, *rest unless username.downcase.in?(RESERVED_USERNAMES)
         @username = username
 
       # https://noizave.deviantart.com

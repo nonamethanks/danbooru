@@ -49,10 +49,12 @@ module Source::Tests::URL
     should parse_url("https://note.com/n/n1234567890ab").into(username: nil, page_url: "https://note.com/n/n1234567890ab")
 
     should parse_url("https://note.com/n/n32fb90fac512").into(username: nil, post_id: "n32fb90fac512", page_url: "https://note.com/n/n32fb90fac512", profile_url: nil)
-    should parse_url("https://www.note.com/n/n32fb90fac512").into(post_id: "n32fb90fac512", page_url: "https://www.note.com/n/n32fb90fac512", profile_url: nil)
+    should parse_url("https://www.note.com/n/n32fb90fac512").into(post_id: "n32fb90fac512", page_url: "https://note.com/n/n32fb90fac512", profile_url: nil)
+    should parse_url("https://note.mu/n/n32fb90fac512").into(post_id: "n32fb90fac512", page_url: "https://note.com/n/n32fb90fac512", profile_url: nil)
     should parse_url("https://biz.note.com/n/n45e0b603c87e").into(page_url: "https://biz.note.com/n/n45e0b603c87e", profile_url: "https://biz.note.com")
 
     should parse_url("https://note.com/search?q=x").into(username: nil, profile_url: nil)
+    should parse_url("https://note.com/Search?q=x").into(username: nil, profile_url: nil)
     should parse_url("https://note.com/api/v2/foo").into(username: nil, profile_url: nil)
   end
 end

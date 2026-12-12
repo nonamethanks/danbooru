@@ -193,6 +193,7 @@ module Source::Tests::URL
     should parse_url("https://noizave.deviantart.com/art/685436408").into(username: "noizave", work_id: 685_436_408, page_url: "https://www.deviantart.com/deviation/685436408")
 
     should parse_url("https://www.deviantart.com/tag/fanart").into(username: nil, profile_url: nil)
+    should parse_url("https://www.deviantart.com/Tag/fanart").into(username: nil, profile_url: nil)
     should parse_url("https://www.deviantart.com/search?q=x").into(username: nil, profile_url: nil)
     should parse_url("https://www.deviantart.com/watch/deviations").into(username: nil, profile_url: nil)
     should parse_url("https://www.deviantart.com/topic/anime").into(username: nil, profile_url: nil)

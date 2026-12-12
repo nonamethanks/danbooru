@@ -35,7 +35,7 @@ class Source::URL::Pinterest < Source::URL
     # https://www.pinterest.com/uchihajake/
     # https://www.pinterest.com/uchihajake/hands/
     # https://jp.pinterest.com/uchihajake/
-    in _, "pinterest", _, username, *rest unless username.in?(RESERVED_NAMES) || subdomain == "api"
+    in _, "pinterest", _, username, *rest unless username.downcase.in?(RESERVED_NAMES) || subdomain == "api"
       @username = username
 
     # https://pin.it/4A1N0Rd5W

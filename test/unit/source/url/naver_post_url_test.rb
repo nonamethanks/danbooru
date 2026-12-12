@@ -29,5 +29,6 @@ module Source::Tests::URL
     should parse_url("https://post.naver.com/my/followerList.naver?followNo=1%3Fx").into(profile_url: nil)
 
     should parse_url("https://post.naver.com/search/post.nhn?keyword=x").into(username: nil, profile_url: nil)
+    should parse_url("https://post.naver.com/Search/post.nhn?keyword=x").into(username: nil, profile_url: nil)
   end
 end

@@ -44,6 +44,7 @@ module Source::Tests::URL
     )
 
     should parse_url("https://www.foriio.com/works").into(username: nil, profile_url: nil)
+    should parse_url("https://www.foriio.com/Works").into(username: nil, profile_url: nil)
     should parse_url("https://www.foriio.com/embeded").into(username: nil, profile_url: nil)
 
     should parse_url("https://www.foriio.com/works/abc").into(page_url: nil)

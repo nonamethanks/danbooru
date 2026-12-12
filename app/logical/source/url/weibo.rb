@@ -97,7 +97,7 @@ class Source::URL::Weibo < Source::URL
     # https://www.weibo.com/endlessnsmt (short id: https://www.weibo.com/u/1879370780)
     # https://www.weibo.cn/endlessnsmt
     # https://www.weibo.com/lvxiuzi0/home
-    in _, ("weibo.com" | "weibo.cn"), /^\w+$/ => username, *rest unless username.in?(RESERVED_USERNAMES)
+    in _, ("weibo.com" | "weibo.cn"), /^\w+$/ => username, *rest unless username.downcase.in?(RESERVED_USERNAMES)
       @username = username
 
     # https://weibo.cn/sinaurl?u=https%3A%2F%2Fwww.google.com

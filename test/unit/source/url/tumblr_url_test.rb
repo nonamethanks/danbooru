@@ -102,6 +102,7 @@ module Source::Tests::URL
     end
 
     should parse_url("https://www.tumblr.com/likes").into(blog_name: nil, profile_url: nil)
+    should parse_url("https://www.tumblr.com/Likes").into(blog_name: nil, profile_url: nil)
     should parse_url("https://www.tumblr.com/following").into(blog_name: nil, profile_url: nil)
     should parse_url("https://assets.tumblr.com/").into(blog_name: nil, profile_url: nil)
   end

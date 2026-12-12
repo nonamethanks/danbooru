@@ -102,7 +102,7 @@ class Source::URL::Tumblr < Source::URL
 
     # https://www.tumblr.com/tawni-tailwind
     # https://tumblr.com/tawni-tailwind
-    in (nil | "www"), "tumblr.com", BLOG_NAME_REGEX => blog_name unless blog_name.in?(RESERVED_NAMES)
+    in (nil | "www"), "tumblr.com", BLOG_NAME_REGEX => blog_name unless blog_name.downcase.in?(RESERVED_NAMES)
       @blog_name = blog_name
 
     # https://at.tumblr.com/cyanideqpoison/u2czj612ttzq

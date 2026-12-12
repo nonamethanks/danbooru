@@ -125,7 +125,7 @@ module Source
 
       def full_image_url
         if file.present?
-          with(basename: file).without(:query, :fragment).to_s
+          with(scheme: "https", basename: file).without(:query, :fragment).to_s
         end
       end
 

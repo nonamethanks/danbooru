@@ -54,7 +54,7 @@ class Source::URL::Piapro < Source::URL
       @username = params[:pid] || params[:piaproId]
 
     # https://piapro.jp/nibiirooo_
-    in _, "piapro.jp", username, *rest unless username.in?(RESERVED_USERNAMES) || image_url?
+    in _, "piapro.jp", username, *rest unless username.downcase.in?(RESERVED_USERNAMES) || image_url?
       @username = username
 
     # https://piapro.jp/jump/?url=https%3A%2F%2Fwww.google.com

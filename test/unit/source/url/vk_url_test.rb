@@ -64,6 +64,7 @@ module Source::Tests::URL
     should parse_url("https://vk.com/@sgips-tri-istorii-o-lovce").into(username: "sgips", article_slug: "tri-istorii-o-lovce", page_url: "https://vk.com/@sgips-tri-istorii-o-lovce", profile_url: "https://vk.com/sgips")
     should parse_url("https://vk.com/@sgips").into(username: "sgips", page_url: nil, profile_url: "https://vk.com/sgips")
     should parse_url("https://vk.com/@-foo").into(username: nil, page_url: nil, profile_url: nil)
+    should parse_url("https://vk.com/Login").into(username: nil, profile_url: nil)
 
     should parse_url("https://sun9-69.userapi.com/impg/RBoOQ0nHMNc.jpg").into(full_image_url: "https://pp.userapi.com/RBoOQ0nHMNc.jpg")
 
