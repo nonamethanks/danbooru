@@ -5,7 +5,7 @@
 class Source::URL::Youtube < Source::URL
   site "Youtube", url: "https://www.youtube.com", domains: %w[youtube.com youtu.be ytimg.com ggpht.com googleusercontent.com]
 
-  RESERVED_NAMES = %w[about account ads c channel creators feed gaming learn new playables playlist podcasts post premium results shorts t user vi watch]
+  RESERVED_NAMES = %w[about account ads c channel creators feed gaming learn live new playables playlist podcasts post premium results shorts t user vi watch]
 
   attr_reader :username, :handle, :channel_name, :channel_id, :bare_id, :video_id, :post_id, :playlist_id, :full_image_url
 
@@ -48,8 +48,10 @@ class Source::URL::Youtube < Source::URL
     in _, "youtube.com", "watch" if params[:v].to_s.match?(/\A[\w-]+\z/)
       @video_id = params[:v]
 
+    # https://www.youtube.com/live/so1hAOvpmh0
+    # https://www.youtube.com/live/lLtCCfiYIYY?si=Q1YD0Mxhs9Z1hEOl
     # https://www.youtube.com/shorts/GSR2ghvoTDY
-    in _, "youtube.com", "shorts", /\A[\w-]+\z/ => video_id
+    in _, "youtube.com", ("shorts" | "live"), /\A[\w-]+\z/ => video_id
       @video_id = video_id
 
     # https://www.youtube.com/embed/dQw4w9WgXcQ?si=Ui3IIE9NqhdTgJMx

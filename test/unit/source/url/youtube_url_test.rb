@@ -44,5 +44,8 @@ module Source::Tests::URL
     end
 
     should parse_url("https://www.youtube.com/shorts/a.b").into(page_url: nil)
+
+    should parse_url("https://www.youtube.com/live/GSR2ghvoTDY?si=abc").into(page_url: "https://www.youtube.com/watch?v=GSR2ghvoTDY")
+    should parse_url("https://www.youtube.com/live").into(bare_id: nil, profile_url: nil)
   end
 end
