@@ -91,6 +91,7 @@ module Source::Tests::URL
     )
     should parse_url("https://image-assets.mihuashi.com/2024/99/99/99/abcdef.png").into(parsed_date: nil)
 
+    should parse_url("https://www.mihuashi.com/users/100%25AB%20x").into(username: "100%AB x", profile_url: "https://www.mihuashi.com/users/100%25AB%20x")
     should parse_url("https://www.mihuashi.com/activities/x/artworks/1?type=%FF").into(page_url: "https://www.mihuashi.com/activities/x/artworks/1")
   end
 end

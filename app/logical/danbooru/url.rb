@@ -99,11 +99,11 @@ module Danbooru
     #   Danbooru::URL.escape("大丈夫?おっぱい揉む?") # => "大丈夫%3Fおっぱい揉む%3F"
     #   Danbooru::URL.escape("#ef - a tale#") # => "%23ef%20-%20a%20tale%23"
     #
-    #   Danbooru::URL.escape("%82%A0") # => "%82%A0" (non-UTF-8 bytes left encoded by `unescape` are kept as is)
+    #   Danbooru::URL.escape("100%AB") # => "100%25AB"
     #
     # @return [String] The escaped string
     def self.escape(string)
-      Addressable::URI.encode_component(string.to_s, %r{[/?#&+[:space:][:cntrl:]]|%(?![89A-F][0-9A-F])}).force_encoding("UTF-8")
+      Addressable::URI.encode_component(string.to_s, %r{[/?#&+%[:space:][:cntrl:]]}).force_encoding("UTF-8")
     end
 
     # Unescape percent-encoded characters in a string. Bytes that aren't valid UTF-8, like in Shift_JIS or EUC-KR URLs,
@@ -195,8 +195,10 @@ module Danbooru
       components = components.dup.symbolize_keys
 
       if components.key?(:params)
-        components[:query] = components.delete(:params).to_h.map do |key, value|
+        components[:query] = components.delete(:params).to_h.filter_map do |key, value|
           next if value.nil?
+          next escaped_params[key.to_s] if value == params[key]
+
           "#{Danbooru::URL.escape(key)}=#{Danbooru::URL.escape(value)}"
         end.join("&").presence
       end
@@ -300,6 +302,28 @@ module Danbooru
     # Hash the URL for when it's used as a hash key.
     def hash
       [self.class, original_url].hash
+    end
+
+    private
+
+    # The URL's query params as "name=value" strings, escaped from the URL's own text instead of from `params`. In
+    # `params`, a literal "%AB" looks the same as a byte that isn't valid UTF-8 and was left percent-encoded, so
+    # escaping `params` again would get one of them wrong.
+    #
+    # @example
+    #   "q=a+%E6%9D%B1%25AB&sjis=%82%A0" => { "q" => "q=a%20東%25AB", "sjis" => "sjis=%82%A0" }
+    #
+    # @return [Hash{String => String}] The query params, keyed by their unescaped names.
+    def escaped_params
+      query.to_s.split("&").compact_blank.to_h do |pair|
+        # Leave "%25" encoded, so that every "%" in the result starts a percent-encoded byte, and "%3D", so that a "=" in
+        # the name doesn't end it.
+        escaped_pair = pair.split("=", 2).map do |text|
+          Addressable::URI.encode_component(Danbooru::URL.unescape(text.tr("+", " "), "%="), %r{[/?#&+[:space:][:cntrl:]]}).force_encoding("UTF-8")
+        end
+
+        [Danbooru::URL.unescape(pair.split("=", 2).first.tr("+", " ")), escaped_pair.join("=")]
+      end
     end
   end
 end

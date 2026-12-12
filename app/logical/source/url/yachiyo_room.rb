@@ -43,7 +43,7 @@ class Source::URL::YachiyoRoom < Source::URL
   end
 
   def profile_url
-    "https://yachiyo-room.com/gallery?name=#{Danbooru::URL.escape(artist_name)}" if @artist_name.present?
+    with(site: "https://yachiyo-room.com", params: params.slice(:name), fragment: nil).to_s if @artist_name.present?
   end
 
   def image_url?

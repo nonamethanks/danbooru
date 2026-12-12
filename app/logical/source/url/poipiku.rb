@@ -23,9 +23,7 @@ class Source::URL::Poipiku < Source::URL
       @image_id = $2.to_i
       @image_hash = $3
       @original_file_ext = $4
-      @expires = params["Expires"]
-      @signature = params["Signature"]
-      @key_pair_id = params["Key-Pair-Id"]
+      @expires, @signature, @key_pair_id = params.values_at("Expires", "Signature", "Key-Pair-Id").map { it if it.to_s.match?(/\A[\w~-]+\z/) }
 
     # First image
     # https://cdn.poipiku.com/009416896/010718302_W0EFku4aW.jpeg?Expires=XXX&Signature=XXX&Key-Pair-Id=XXX (original)
@@ -35,9 +33,7 @@ class Source::URL::Poipiku < Source::URL
       @post_id = $1.to_i
       @image_hash = $2
       @original_file_ext = $3
-      @expires = params["Expires"]
-      @signature = params["Signature"]
-      @key_pair_id = params["Key-Pair-Id"]
+      @expires, @signature, @key_pair_id = params.values_at("Expires", "Signature", "Key-Pair-Id").map { it if it.to_s.match?(/\A[\w~-]+\z/) }
 
     # Old style hashless image, returned on some old posts
     # https://cdn.poipiku.com/000003310/000007036.jpeg?Expires=XXX&Signature=XXX&Key-Pair-Id=XXX (original)
@@ -46,9 +42,7 @@ class Source::URL::Poipiku < Source::URL
       @user_id = user_id.to_i
       @post_id = $1.to_i
       @original_file_ext = $2
-      @expires = params["Expires"]
-      @signature = params["Signature"]
-      @key_pair_id = params["Key-Pair-Id"]
+      @expires, @signature, @key_pair_id = params.values_at("Expires", "Signature", "Key-Pair-Id").map { it if it.to_s.match?(/\A[\w~-]+\z/) }
 
     # https://img.poipiku.com/user_img02/006849873/008271386_016865825_S968sAh7Y.jpeg_640.jpg (sample)
     # https://img-org.poipiku.com/user_img02/006849873/008271386_016865825_S968sAh7Y.jpeg (original)
@@ -123,7 +117,7 @@ class Source::URL::Poipiku < Source::URL
 
   def url_signature
     if expires && signature && key_pair_id
-      "?Expires=#{Danbooru::URL.escape(expires)}&Signature=#{Danbooru::URL.escape(signature)}&Key-Pair-Id=#{Danbooru::URL.escape(key_pair_id)}"
+      "?Expires=#{expires}&Signature=#{signature}&Key-Pair-Id=#{key_pair_id}"
     else
       ""
     end

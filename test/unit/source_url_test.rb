@@ -53,6 +53,8 @@ class SourceURLTest < ActiveSupport::TestCase
         assert(url.params.values.compact.all?(&:valid_encoding?))
         assert_equal("https://example.com/search?sjis=%82%A0", url.with(params: { sjis: url.params[:sjis] }).to_s)
         assert_equal("https://example.com/search?euckr=%BD%C3%C1%EE&x=1", Danbooru::URL.parse("https://example.com/search?euckr=%BD%C3%C1%EE").with_params(x: 1).to_s)
+        assert_equal("https://example.com/search?q=100%25AB%82%A0&x=1", Danbooru::URL.parse("https://example.com/search?q=100%25AB%82%A0").with_params(x: 1).to_s)
+        assert_equal("https://example.com/search?q=100%25AB", Danbooru::URL.parse("https://example.com/search?q=1").with_params(q: "100%AB").to_s)
       end
 
       should "not raise on query params containing invalid UTF-8" do
@@ -122,7 +124,7 @@ class SourceURLTest < ActiveSupport::TestCase
         assert_equal("a%09b%0Ac%0Dd%00e", Source::URL.escape("a\tb\nc\rd\0e"))
         assert_equal("", Source::URL.escape(nil))
         assert_equal("100%25%20%2541", Source::URL.escape("100% %41"))
-        assert_equal("%82%A0", Source::URL.escape("%82%A0"))
+        assert_equal("100%25AB%2582%25A0", Source::URL.escape("100%AB%82%A0"))
       end
     end
 
