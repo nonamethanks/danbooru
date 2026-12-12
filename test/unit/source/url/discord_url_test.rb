@@ -53,5 +53,6 @@ module Source::Tests::URL
       "https://discord.com/channels/310432830138089472/310432830138089472",
       "https://discord.gg/danbooru",
     ).into(parsed_date: nil)
+    should parse_url("https://cdn.discordapp.com/attachments/310653236870643712/abc/image.png", "https://media.discordapp.net/attachments/abc/1233802497177554964/image.png").into(channel_id: nil, attachment_id: nil, parsed_date: nil)
   end
 end

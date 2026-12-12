@@ -17,7 +17,7 @@ class Source::URL::Ameba < Source::URL
 
     # http://ameblo.jp/hanauta-os/entry-11860045489.html
     # https://s.ameblo.jp/hanauta-os/entry-11860045489.html
-    in _, "ameblo.jp", username, /\Aentry-(\d+)\.html\z/
+    in _, "ameblo.jp", /\A[a-zA-Z0-9_-]+\z/ => username, /\Aentry-(\d+)\.html\z/
       @username = username
       @work_id = $1
 

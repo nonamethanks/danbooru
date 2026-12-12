@@ -45,5 +45,6 @@ module Source::Tests::URL
     end
 
     should parse_url("http://marilyn77.ameblo.jp/").into(site_name: "Ameba")
+    should parse_url("https://ameblo.jp/a%3Fb/entry-11860045489.html").into(work_id: nil, page_url: nil)
   end
 end
