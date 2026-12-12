@@ -6,7 +6,7 @@ class Source::URL::NaverPost < Source::URL
 
   extractors { [Source::Extractor::URLShortener] }
 
-  RESERVED_USERNAMES = %w[author contents my viewer]
+  RESERVED_USERNAMES = %w[author contents my search viewer]
 
   attr_reader :username, :user_id, :post_id, :full_image_url, :redirect_id
 
@@ -48,7 +48,7 @@ class Source::URL::NaverPost < Source::URL
 
     # https://post.naver.com/dltkdrlf92
     # https://m.post.naver.com/dltkdrlf92
-    in _, "naver.com", username, *rest unless username.in?(RESERVED_USERNAMES) || username.match?(/\.(nhn|naver)$/)
+    in _, "naver.com", username, *rest unless username.downcase.in?(RESERVED_USERNAMES) || username.match?(/\.(nhn|naver)$/)
       @username = username
 
     # https://naver.me/FABhCw8Z

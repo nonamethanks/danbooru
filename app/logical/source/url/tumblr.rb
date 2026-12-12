@@ -11,7 +11,7 @@ class Source::URL::Tumblr < Source::URL
   extractors { [Source::Extractor::Tumblr, Source::Extractor::URLShortener] }
 
   IMAGE_SIZES = %w[1280 720 640 540 500h 500 400 250 100]
-  RESERVED_NAMES = %w[about app blog dashboard developers explore jobs login logo policy press register security tagged tips]
+  RESERVED_NAMES = %w[about app blog dashboard developers explore following jobs likes login logo policy press register security settings tagged tips]
   BLOG_NAME_REGEX = /\A[a-zA-Z0-9-]+\z/ # pizza-and-ramen
 
   attr_reader :work_id, :blog_name, :blog_id, :full_image_url, :candidate_full_image_urls, :redirect_id
@@ -102,7 +102,7 @@ class Source::URL::Tumblr < Source::URL
 
     # https://www.tumblr.com/tawni-tailwind
     # https://tumblr.com/tawni-tailwind
-    in (nil | "www"), "tumblr.com", BLOG_NAME_REGEX => blog_name unless blog_name.in?(RESERVED_NAMES)
+    in (nil | "www"), "tumblr.com", BLOG_NAME_REGEX => blog_name unless blog_name.downcase.in?(RESERVED_NAMES)
       @blog_name = blog_name
 
     # https://at.tumblr.com/cyanideqpoison/u2czj612ttzq
@@ -112,7 +112,7 @@ class Source::URL::Tumblr < Source::URL
     # https://rosarrie.tumblr.com/archive
     # https://solisnotte.tumblr.com/about
     # http://whereisnovember.tumblr.com/tagged/art
-    in _, "tumblr.com", *rest unless image_url? || subdomain == "www"
+    in _, "tumblr.com", *rest unless image_url? || subdomain.in?(%w[www assets])
       @blog_name = subdomain
 
     # https://tmblr.co/ZdPV4t2OHwdv5

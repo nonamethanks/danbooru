@@ -3,7 +3,7 @@
 class Source::URL::Patreon < Source::URL
   site "Patreon", url: "https://www.patreon.com", domains: %w[patreon.com patreonusercontent.com]
 
-  RESERVED_USERNAMES = %w[api bePatron c cw card-teaser-image collection checkout file home join
+  RESERVED_USERNAMES = %w[api bepatron c cw card-teaser-image collection checkout explore file home join
                           login m messages notifications policy posts profile search settings user]
 
   attr_reader :username, :user_id, :post_id, :attachment_id, :title, :shop_title, :shop_item_id, :media_hash, :media_params
@@ -45,7 +45,7 @@ class Source::URL::Patreon < Source::URL
     # https://www.patreon.com/m/1041uuu/about
     # https://www.patreon.com/c/yaisirdrawz
     # https://www.patreon.com/cw/iwanokenta
-    in _, "patreon.com", ("checkout" | "join" | "m" | "c" | "cw"), username, *rest unless username.in?(RESERVED_USERNAMES)
+    in _, "patreon.com", ("checkout" | "join" | "m" | "c" | "cw"), username, *rest unless username.downcase.in?(RESERVED_USERNAMES)
       @username = username
 
     # https://www.patreon.com/bePatron?u=4045578
@@ -69,19 +69,19 @@ class Source::URL::Patreon < Source::URL
       @user_id = user_id
 
     # https://www.patreon.com/nlch/shop/simple-life-with-my-unobtrusive-girl-1157344
-    in _, "patreon.com", username, "shop", slug, *rest unless username.in?(RESERVED_USERNAMES)
+    in _, "patreon.com", username, "shop", slug, *rest unless username.downcase.in?(RESERVED_USERNAMES)
       @username = username
       @shop_title, _, @shop_item_id = slug.rpartition("-")
 
     # https://www.patreon.com/PrincessHinghoi/posts/yada-yada-desu-160554516
-    in _, "patreon.com", username, "posts", /\A(.+)-(\d+)\z/ unless username.in?(RESERVED_USERNAMES)
+    in _, "patreon.com", username, "posts", /\A(.+)-(\d+)\z/ unless username.downcase.in?(RESERVED_USERNAMES)
       @username = username
       @title = Regexp.last_match(1)
       @post_id = Regexp.last_match(2)
 
     # https://www.patreon.com/1041uuu
     # https://www.patreon.com/1041uuu/about
-    in _, "patreon.com", username, *rest unless username.in?(RESERVED_USERNAMES)
+    in _, "patreon.com", username, *rest unless username.downcase.in?(RESERVED_USERNAMES)
       @username = username
 
     # https://www.patreon.com/collection/90818
